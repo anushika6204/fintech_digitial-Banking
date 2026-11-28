@@ -56,15 +56,15 @@ npm run dev
 docker compose -f infra/docker-compose.yml up --build
 ```
 
-### Services
+## Services
 
-| Service    | URL                        |
-|------------|----------------------------|
-| Web        | http://localhost:3000      |
-| API        | http://localhost:3001      |
-| Analytics  | http://localhost:8000/docs |
-| PostgreSQL | localhost:5432             |
-| Redis      | localhost:6379             |
+FinCore is made up of a few small services that work together:
+
+- **Web App:** The Next.js frontend. Users view their wallet, transactions and dashboard here.
+- **API:** The Node.js REST backend. It handles requests from the web app, manages wallet and transaction data, and talks to the database.
+- **Analytics Service:** A Python service that processes transaction data and generates spending insights shown on the dashboard.
+- **PostgreSQL:** The main database that stores users, wallets and transactions.
+- **Redis:** A cache that serves frequently requested data quickly and keeps the app responsive.
 
 ## Environment Variables
 
