@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "FinCore API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "apiUrl", "value": "http://localhost:3001" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{apiUrl}}/health/ready" }
+    },
+    {
+      "name": "Create Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "postman-transfer-1" }
+        ],
+        "url": "{{apiUrl}}/v1/transfers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountId\": \"customer-a\",\n  \"toAccountId\": \"customer-b\",\n  \"amount\": 100\n}"
+        }
+      }
+    },
+    {
+      "name": "Replay Provider Event",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{apiUrl}}/v1/provider/webhooks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"evt-postman-1\",\n  \"type\": \"payment.settled\"\n}"
+        }
+      }
+    }
+  ]
+}

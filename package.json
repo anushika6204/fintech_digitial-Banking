@@ -1,0 +1,21 @@
+{
+  "name": "project-2",
+  "version": "1.0.0",
+  "description": "FinCore simulated digital-wallet and ledger platform",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -k -n api,analytics,web -c blue,green,yellow \"npm --prefix apps/api run dev\" \"python -m uvicorn app.main:app --app-dir apps/analytics --reload --port 8000\" \"npm --prefix web run dev\"",
+    "test": "npm --prefix apps/api test && python -m pytest apps/analytics/tests -q",
+    "build": "npm --prefix web run build",
+    "lint": "npm --prefix web run lint",
+    "docker:up": "docker compose -f infra/docker-compose.yml up --build",
+    "docker:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
